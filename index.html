@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TailSentinel — Long-Tail Anomaly Agent for Solana</title>
+<meta name="description" content="An autonomous agent that watches Solana long-tail tokens with CoinGecko data, verifies them on Solana RPC, and decides IGNORE / WATCH / ALERT / ESCALATE with a written brief.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <h1>🛰️ TailSentinel</h1>
+  <p class="tag">An autonomous anomaly agent for Solana's long tail. It <b>observes</b> CoinGecko market data,
+  <b>verifies</b> each mint on Solana RPC, <b>scores</b> the anomaly, <b>decides</b>
+  IGNORE / WATCH / ALERT / ESCALATE under your policy, and <b>writes the brief</b> — so a human only
+  gets pinged when the long tail actually moves.</p>
+  <p class="credit">Data by CoinGecko API · Solana verification via JSON-RPC · Not financial advice</p>
+</header>
+
+<section class="panel controls">
+  <label>CoinGecko Analyst API key (tab-only, never stored or committed)
+    <input id="apiKey" type="password" placeholder="Paste key for live data — or run the labelled fallback / replay" autocomplete="off">
+  </label>
+  <div class="row">
+    <button id="runBtn" class="primary">▶ Run agent cycle</button>
+    <button id="replayBtn">⏩ Replay tick (simulated shock)</button>
+    <button id="autoBtn">▶ Auto-watch (60s)</button>
+  </div>
+  <div class="row policy">
+    <label>WATCH ≥ <input id="watchAt" type="number" value="30" min="0" max="100"></label>
+    <label>ALERT ≥ <input id="alertAt" type="number" value="55" min="0" max="100"></label>
+    <label>ESCALATE ≥ <input id="escalateAt" type="number" value="75" min="0" max="100"></label>
+  </div>
+  <div class="row">
+    <input id="customMint" placeholder="Add any Solana mint address to the watchlist">
+    <button id="addBtn">+ Watch mint</button>
+  </div>
+  <p id="status" role="status">Ready. Run a cycle, or press Replay to watch the agent react to a simulated shock.</p>
+</section>
+
+<main id="cards" class="cards"></main>
+
+<section class="panel">
+  <h2>Agent brief</h2>
+  <textarea id="briefOut" rows="14" readonly placeholder="ALERT / ESCALATE briefs from the latest cycle appear here, ready to paste into Telegram, Discord or a ticket."></textarea>
+  <button id="downloadBtn">⬇ Download brief (.md)</button>
+</section>
+
+<section class="panel">
+  <h2>Agent decision log</h2>
+  <ul id="log" class="log"></ul>
+</section>
+
+<footer>
+  <p>How it decides: price velocity (30) + momentum acceleration (15) + volume churn vs reserve (25) +
+  thin liquidity (15) + top-10 holder concentration from Solana (15) = anomaly score /100.
+  Hard rule: reserve &lt; $10k with churn &gt; 2×/day always escalates. No wallet, no signing, no trades —
+  the agent only watches, decides and briefs.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
