@@ -1,0 +1,11 @@
+Thousands of Solana long-tail tokens move every day. No human can watch them all, and a dashboard still needs someone staring at it. TailSentinel is an autonomous agent that watches, verifies, decides, and briefs, so a human only gets pinged when the long tail actually moves.
+
+This is the agent console. Every watchlist token gets an anomaly score from zero to one hundred, and a decision badge: Ignore, Watch, Alert, or Escalate. Market data comes from the CoinGecko API, credited on every screen.
+
+Press Run agent cycle. The agent observes price, momentum, volume, and reserve from CoinGecko. Then it verifies each mint on Solana itself, reading token supply and stamping the decision with the live slot. Five transparent score components drive the decision, and the decision log fills in.
+
+Now a replay tick applies a simulated shock. Watch a token cross from Watch to Alert as the score jumps. The agent writes a markdown brief explaining exactly why, ready to copy or download. No black box, every number is shown.
+
+You set the policy: Watch, Alert, and Escalate thresholds, plus a hard escalation rule the agent cannot ignore. Add any Solana mint to the watchlist, and auto-watch repeats the cycle every sixty seconds.
+
+TailSentinel watches, decides, and briefs. The human acts. It never connects a wallet, never signs, and never trades. Data by CoinGecko API, verified on Solana. This is not financial advice.
